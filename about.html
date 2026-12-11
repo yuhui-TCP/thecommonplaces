@@ -109,16 +109,7 @@ body {
   position: relative;
 }
 
-.brand-logo .logo-middle .dot-c::after {
-  content: "•";
-  position: absolute;
-  bottom: -9px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 10px;
-  color: var(--accent);
-}
-
+.brand-logo .logo-middle .dot-c::after,
 .brand-logo .logo-middle .dot-n::after {
   content: "•";
   position: absolute;
@@ -138,7 +129,14 @@ body {
   margin-top: 5px;
 }
 
-nav.primary a {
+nav.primary {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+nav.primary > a,
+.archive-menu summary {
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 600;
@@ -146,13 +144,111 @@ nav.primary a {
   letter-spacing: 0.12em;
   color: var(--gray);
   text-decoration: none;
-  margin-left: 2rem;
+  cursor: pointer;
+  list-style: none;
   transition: color 0.15s ease;
 }
 
-nav.primary a:hover,
-nav.primary a[aria-current="page"] {
+.archive-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.archive-menu summary::after {
+  content: " +";
+  color: var(--signal-red);
+}
+
+.archive-menu[open] summary::after {
+  content: " −";
+}
+
+nav.primary > a:hover,
+nav.primary > a[aria-current="page"],
+.archive-menu summary:hover,
+.archive-menu[open] summary {
   color: var(--ink);
+}
+
+/* Hairline Editorial Dropdown */
+.archive-menu {
+  position: relative;
+}
+
+.archive-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 1.15rem);
+  width: 300px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 1rem 1.25rem;
+  z-index: 1001;
+}
+
+.archive-header {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.archive-dropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-dropdown li {
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.archive-dropdown li:last-child {
+  border-bottom: none;
+}
+
+.archive-dropdown a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.archive-dropdown a span {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+  flex-shrink: 0;
+}
+
+.archive-dropdown a:hover,
+.archive-dropdown a:hover span {
+  color: var(--signal-red);
+}
+
+@media (max-width: 640px) {
+  nav.primary {
+    gap: 1.1rem;
+  }
+  .archive-dropdown {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    top: 72px;
+    width: auto;
+  }
 }
 
 /* --- Page Masthead --- */
@@ -296,53 +392,120 @@ nav.primary a[aria-current="page"] {
   font-weight: 600;
 }
 
-/* --- Site Footer --- */
+/* --- Site Footer (Consistent across all pages) --- */
 .site-footer {
   border-top: 1px solid var(--ink);
-  padding: 3rem 0;
+  padding: 4rem 0 2.5rem 0;
   margin-top: 4rem;
   background-color: var(--paper);
 }
 
-.site-footer .row {
+.footer-top {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 3rem;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--rule-color);
 }
 
 .site-footer h4 {
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  margin-top: 0;
-  margin-bottom: 0.75rem;
+  color: var(--signal-red);
+  margin: 0 0 1rem 0;
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 0.75rem 0;
+  letter-spacing: -0.01em;
 }
 
 .colophon {
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--gray);
-  max-width: 36ch;
-  margin: 0;
+  max-width: 34ch;
+  margin: 0 0 1.25rem 0;
 }
 
-.site-footer ul {
+.footer-location {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Issue Archive Index Grid */
+.issue-index-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem 1.5rem;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.site-footer li {
-  margin-bottom: 0.4rem;
-}
-
-.site-footer a {
-  color: var(--gray);
+.issue-index-grid a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
   text-decoration: none;
+  color: var(--gray);
   font-size: 12px;
+  transition: color 0.15s ease;
 }
 
-.site-footer a:hover {
+.issue-index-grid a .idx-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   color: var(--ink);
+}
+
+.issue-index-grid a:hover {
+  color: var(--ink);
+}
+
+.issue-index-grid a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.issue-index-grid a[aria-current="page"] .idx-num {
+  color: var(--signal-red);
+}
+
+/* Bottom Colophon Strip */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.04em;
+}
+
+.back-to-top {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.back-to-top:hover {
+  color: var(--signal-red);
 }
 
 /* --- Responsive Layout --- */
@@ -362,9 +525,19 @@ nav.primary a[aria-current="page"] {
     gap: 1.75rem;
   }
 
-  .site-footer .row {
+  .footer-top {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2.5rem;
+  }
+
+  .issue-index-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
   }
 }
 </style>
@@ -379,10 +552,30 @@ nav.primary a[aria-current="page"] {
       <span class="logo-middle"><span class="dot-c">C</span>OMMO<span class="dot-n">N</span></span>
       <span class="logo-bottom">PLACES</span>
     </a>
-    <nav class="primary">
+
+    <nav class="primary" aria-label="Primary Navigation">
       <a href="index.html">Home</a>
-      <a href="issue-001.html">Issue 1</a>
-      <a href="issue-002.html">Issue 2</a>
+      <a href="issue-010.html">Latest</a>
+
+      <details class="archive-menu">
+        <summary>Issues (10)</summary>
+        <div class="archive-dropdown">
+          <div class="archive-header">Complete Archive</div>
+          <ul>
+            <li><a href="issue-010.html"><span>Nº010</span> The Familiar Stranger</a></li>
+            <li><a href="issue-009.html"><span>Nº009</span> The Quiet One</a></li>
+            <li><a href="issue-008.html"><span>Nº008</span> The Old Light</a></li>
+            <li><a href="issue-007.html"><span>Nº007</span> The Unprofitable Hour</a></li>
+            <li><a href="issue-006.html"><span>Nº006</span> The Apology Economy</a></li>
+            <li><a href="issue-005.html"><span>Nº005</span> The Permission Problem</a></li>
+            <li><a href="issue-004.html"><span>Nº004</span> The Achievement Trap</a></li>
+            <li><a href="issue-003.html"><span>Nº003</span> The Proximity Trap</a></li>
+            <li><a href="issue-002.html"><span>Nº002</span> The Convenience Trap</a></li>
+            <li><a href="issue-001.html"><span>Nº001</span> The Filter Problem</a></li>
+          </ul>
+        </div>
+      </details>
+
       <a href="about.html" aria-current="page">About</a>
     </nav>
   </div>
@@ -471,31 +664,76 @@ nav.primary a[aria-current="page"] {
 </main>
 
 <footer class="site-footer">
-  <div class="wrap row">
-    <div>
-      <h4>The Common Places</h4>
-      <p class="colophon">A publication about judgment, curation, and attention — one question per issue, argued properly.</p>
+  <div class="wrap">
+    <div class="footer-top">
+      
+      <!-- Column 1: Colophon & Identity -->
+      <div>
+        <h4>About Us</h4>
+        <div class="footer-brand">The Common Places</div>
+        <p class="colophon">A publication about judgment, curation, and attention — one question per issue, argued properly.</p>
+        <span class="footer-location">Edited in Singapore</span>
+      </div>
+
+      <!-- Column 2: Complete 10-Issue Archive Index -->
+      <div>
+        <h4>Archive Index (001 — 010)</h4>
+        <ul class="issue-index-grid" id="footer-issue-index">
+          <!-- Fallback static links if JS is disabled -->
+          <li><a href="issue-001.html"><span class="idx-num">001</span> The Filter Problem</a></li>
+          <li><a href="issue-002.html"><span class="idx-num">002</span> The Convenience Trap</a></li>
+          <li><a href="issue-003.html"><span class="idx-num">003</span> The Proximity Trap</a></li>
+          <li><a href="issue-004.html"><span class="idx-num">004</span> The Achievement Trap</a></li>
+          <li><a href="issue-005.html"><span class="idx-num">005</span> The Permission Problem</a></li>
+          <li><a href="issue-006.html"><span class="idx-num">006</span> The Apology Economy</a></li>
+          <li><a href="issue-007.html"><span class="idx-num">007</span> The Unprofitable Hour</a></li>
+          <li><a href="issue-008.html"><span class="idx-num">008</span> The Old Light</a></li>
+          <li><a href="issue-009.html"><span class="idx-num">009</span> The Quiet One</a></li>
+          <li><a href="issue-010.html"><span class="idx-num">010</span> The Familiar Stranger</a></li>
+        </ul>
+      </div>
+
     </div>
-    <div>
-      <h4>Read</h4>
-      <ul>
-        <li><a href="issue-001.html">Issue 01</a></li>
-        <li><a href="issue-002.html">Issue 02</a></li>
-         <li><a href="issue-003.html">Issue 03</a></li>
-         <li><a href="issue-004.html">Issue 04</a></li>
-         <li><a href="issue-005.html">Issue 05</a></li>
-         <li><a href="issue-006.html">Issue 06</a></li>
-         <li><a href="issue-007.html">Issue 07</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>About</h4>
-      <ul>
-        <li><a href="about.html">About this publication</a></li>
-      </ul>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 The Common Places.</span>
+      <a href="#" class="back-to-top">Back to top &uarr;</a>
     </div>
   </div>
 </footer>
 
+<script>
+  (function () {
+    const issues = [
+      { num: "001", title: "The Filter Problem",      file: "issue-001.html" },
+      { num: "002", title: "The Convenience Trap",    file: "issue-002.html" },
+      { num: "003", title: "The Proximity Trap",      file: "issue-003.html" },
+      { num: "004", title: "The Achievement Trap",    file: "issue-004.html" },
+      { num: "005", title: "The Permission Problem",  file: "issue-005.html" },
+      { num: "006", title: "The Apology Economy",     file: "issue-006.html" },
+      { num: "007", title: "The Unprofitable Hour",   file: "issue-007.html" },
+      { num: "008", title: "The Old Light",           file: "issue-008.html" },
+      { num: "009", title: "The Quiet One",           file: "issue-009.html" },
+      { num: "010", title: "The Familiar Stranger",   file: "issue-010.html" }
+    ];
+
+    const list = document.getElementById("footer-issue-index");
+    if (!list) return;
+
+    const currentFile = window.location.pathname.split("/").pop() || "about.html";
+
+    list.innerHTML = issues.map(issue => {
+      const isCurrent = currentFile === issue.file;
+      return `
+        <li>
+          <a href="${issue.file}" ${isCurrent ? 'aria-current="page"' : ''}>
+            <span class="idx-num">${issue.num}</span>
+            <span>${issue.title}</span>
+          </a>
+        </li>
+      `;
+    }).join("");
+  })();
+</script>
 </body>
 </html>
