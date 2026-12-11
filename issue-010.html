@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue Nº010: The Familiar Stranger — The Common Places</title>
+<meta name="description" content="Why a connection we barely have still feels real — and why we think it has to become something more before it counts">
+
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM GUIDELINES
+   Palette: Paper (#F4F1EA), Ink (#1A1A18), Gray (#6B6862), Accent (#B08D57 / #C85A32)
+   Typography: Two-family max (Serif headlines/quotes, Sans body/meta/nav)
+   Rules: Hairlines only (1px solid), strictly left-aligned, no cards/shadows
+   ========================================================================== */
+
+:root {
+  --paper: #F4F1EA;
+  --ink: #1A1A18;
+  --gray: #6B6862;
+  --accent: #B08D57; /* Gold accent matching the logo mark */
+  --signal-red: #C85A32; /* Warm desaturated red accent */
+  --rule-color: #D6D2C8;
+  --rule-dark: #1A1A18;
+  
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  --wrap-max: 1280px;
+  --header-height: 80px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px; /* Monocle dense, serious body text */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Global Layout Grid --- */
+.wrap {
+  max-width: var(--wrap-max);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* --- Site Header & Brand Mark Logo --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--rule-color);
+  z-index: 1000;
+  padding: 0.75rem 0;
+}
+
+.site-header .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Typographic Logo based on TCP Logo Horizontal image */
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.brand-logo .logo-top {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--accent);
+  margin-bottom: 3px;
+}
+
+.brand-logo .logo-middle {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.brand-logo .logo-middle .dot-c,
+.brand-logo .logo-middle .dot-n {
+  position: relative;
+}
+
+.brand-logo .logo-middle .dot-c::after {
+  content: "•";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.brand-logo .logo-middle .dot-n::after {
+  content: "•";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.brand-logo .logo-bottom {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.48em;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+nav.primary a {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+  text-decoration: none;
+  margin-left: 2rem;
+  transition: color 0.15s ease;
+}
+
+nav.primary a:hover,
+nav.primary a[aria-current="page"] {
+  color: var(--ink);
+}
+
+/* --- 5-Step Journey Navigation Bar --- */
+.journey-bar {
+  position: sticky;
+  top: 73px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  z-index: 900;
+  padding: 0.6rem 0;
+}
+
+.journey-nav {
+  display: flex;
+  gap: 2.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.journey-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.journey-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  text-decoration: none;
+}
+
+.journey-nav a .num {
+  color: var(--signal-red);
+  font-weight: 700;
+}
+
+.journey-nav a:hover,
+.journey-nav a.active {
+  color: var(--ink);
+}
+
+/* --- Page Layout: Main Flow vs Side Panel --- */
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px; /* Main content vs Dedicated Right Panel */
+  gap: 4rem;
+  align-items: start;
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+/* --- Masthead Section --- */
+.issue-masthead {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.meta-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.issue-masthead h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  line-height: 1.15;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 1.25rem 0;
+  letter-spacing: -0.02em;
+}
+
+.dek {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--gray);
+  max-width: 58ch;
+  margin: 0 0 1.5rem 0;
+}
+
+.manifesto-intro {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink);
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+  margin: 1.5rem 0 2rem 0;
+}
+
+.masthead-spec {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-color);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+}
+
+.masthead-spec span strong {
+  color: var(--ink);
+}
+
+/* --- Editorial 5-Step Flow --- */
+.editorial-section {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 2rem;
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.sec-gutter {
+  font-family: var(--font-sans);
+}
+
+.sec-num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--signal-red);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.sec-tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+  display: block;
+  font-weight: 600;
+}
+
+.sec-content {
+  max-width: 60ch;
+}
+
+.sec-content h2 {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 0.25rem 0;
+  color: var(--ink);
+}
+
+.byline-src {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  margin: 0 0 1.75rem 0;
+  font-weight: 600;
+}
+
+.sec-content p {
+  margin-bottom: 1.25rem;
+}
+
+.sec-content strong {
+  font-weight: 600;
+}
+
+.sec-content em {
+  font-style: italic;
+}
+
+.styled-list {
+  padding-left: 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.styled-list li {
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+/* Bridges */
+blockquote.bridge {
+  margin: 3rem 0 1rem 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.bridge-tag {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SEPARATE RIGHT PANEL: EDITORIAL SIGNATURE
+   ========================================================================== */
+.signature-panel {
+  position: sticky;
+  top: calc(73px + 2rem);
+  border-left: 1px solid var(--ink);
+  padding-left: 2rem;
+}
+
+.panel-header {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.panel-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin: 0 0 0.25rem 0;
+}
+
+.panel-subtitle {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+  display: block;
+  font-weight: 600;
+}
+
+.sig-block {
+  margin-bottom: 2rem;
+}
+
+.sig-block h4 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  margin: 0 0 0.75rem 0;
+}
+
+.pull-quote {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+}
+
+.panel-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.panel-links li {
+  border-bottom: 1px solid var(--rule-color);
+  padding: 0.85rem 0;
+}
+
+.panel-links li:last-child {
+  border-bottom: none;
+}
+
+.panel-links a {
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+}
+
+.panel-links a:hover h5 {
+  color: var(--signal-red);
+}
+
+.panel-links h5 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.25;
+}
+
+.panel-links p {
+  font-size: 12px;
+  color: var(--gray);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.omission-box {
+  background-color: #ECE8DF;
+  border: 1px solid var(--rule-color);
+  padding: 1.25rem;
+  margin-top: 2rem;
+}
+
+.omission-box h4 {
+  color: var(--ink);
+  margin-top: 0;
+  border-bottom: 1px solid var(--rule-color);
+  padding-bottom: 0.5rem;
+}
+
+.omission-box p {
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.5;
+  margin-bottom: 0.85rem;
+}
+
+.omission-box p:last-child {
+  margin-bottom: 0;
+}
+
+.mission-statement {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px !important;
+  color: var(--ink) !important;
+  border-top: 1px solid var(--rule-color);
+  padding-top: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+/* --- Site Footer --- */
+.site-footer {
+  border-top: 1px solid var(--ink);
+  padding: 4rem 0 2.5rem 0;
+  margin-top: 4rem;
+  background-color: var(--paper);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.site-footer h4 {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  margin: 0 0 1rem 0;
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 0.75rem 0;
+  letter-spacing: -0.01em;
+}
+
+.colophon {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gray);
+  max-width: 34ch;
+  margin: 0 0 1.25rem 0;
+}
+
+.footer-location {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Issue Archive Index Grid */
+.issue-index-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.issue-index-grid a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: var(--gray);
+  font-size: 12px;
+  transition: color 0.15s ease;
+}
+
+.issue-index-grid a .idx-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.issue-index-grid a:hover {
+  color: var(--ink);
+}
+
+.issue-index-grid a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.issue-index-grid a[aria-current="page"] .idx-num {
+  color: var(--signal-red);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.55rem;
+}
+
+.footer-links a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+}
+
+/* Bottom Colophon Strip */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.04em;
+}
+
+.back-to-top {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.back-to-top:hover {
+  color: var(--signal-red);
+}
+
+/* --- Responsive Footer --- */
+@media (max-width: 960px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .issue-index-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 960px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .signature-panel {
+    position: static;
+    border-left: none;
+    border-top: 1px solid var(--ink);
+    padding-left: 0;
+    padding-top: 2.5rem;
+  }
+
+  .editorial-section {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .site-footer .row {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap row">
+    <!-- Reconstructed Logo Matching Attachment -->
+    <a href="index.html" class="brand-logo" aria-label="The Common Places">
+      <span class="logo-top">THE</span>
+      <span class="logo-middle"><span class="dot-c">C</span>OMMO<span class="dot-n">N</span></span>
+      <span class="logo-bottom">PLACES</span>
+    </a>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="issue-010.html" aria-current="page">Issue 10</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Sticky 5-Step Journey Bar -->
+<nav class="journey-bar" aria-label="Journey steps in this issue">
+  <div class="wrap journey-nav">
+    <a href="#question" class="active"><span class="num">01</span><span>The Question</span></a>
+    <a href="#backstory"><span class="num">02</span><span>The Backstory</span></a>
+    <a href="#complication"><span class="num">03</span><span>The Complication</span></a>
+    <a href="#idea"><span class="num">04</span><span>The Idea</span></a>
+    <a href="#practice"><span class="num">05</span><span>In Practice</span></a>
+  </div>
+</nav>
+
+<div class="wrap page-grid">
+
+  <!-- LEFT COLUMN: Main Editorial Journey (Steps 1–5) -->
+  <main class="main-column">
+
+    <section class="issue-masthead">
+      <span class="meta-label">ISSUE Nº010 — THE FAMILIAR STRANGER</span>
+      <h1>We feel something for people we barely know, and we assume the feeling must either mean nothing or lead somewhere.</h1>
+      <p class="dek">The Familiar Stranger — Why a connection we barely have still feels real — and why we think it has to become something more before it counts</p>
+      
+      <p class="manifesto-intro">
+        <em>For people who have looked at someone they barely know and suddenly felt the weight of a whole life behind the face — and for those who have said “we should catch up” and wondered whether either of you meant it.</em> We begin with a question — about small connections, and the pressure to make them mean something — then follow the thread through its backstory, its complications, the ideas it opens up, and how they take shape in the real world.
+      </p>
+
+      <div class="masthead-spec">
+        <span>Structure: <strong>5-Step Journey</strong></span>
+        <span>Reading Time: <strong>~15 min</strong></span>
+        <span>Subject: <strong>Weak Ties &amp; Recognition</strong></span>
+      </div>
+    </section>
+
+    <article class="editorial-flow">
+
+      <!-- STEP 01 -->
+      <section id="question" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">01</span>
+          <span class="sec-tag">Question</span>
+        </div>
+        <div class="sec-content">
+          <h2>1. The Question</h2>
+          <div class="byline-src">A face you know by heart, a name you never learned, a life you will never see.</div>
+          
+          <p>Most of us carry around a small cast of people we have never really met. The woman who sells you coffee on the way to work. The guard at the lobby desk. The colleague from another team you have shared a pantry with for years. The regular on the morning bus, the neighbour whose door closes as yours opens, the stranger you talked to for two hours on a flight. You know their faces, their routines, perhaps how they take their coffee. You do not know much that matters, and it rarely occurs to you to wonder.</p>
+          
+          <p>Then, every so often, something catches you off guard. It isn’t a conversation, just a glimpse: a laugh you have never heard before, a name on a phone screen, a window lit up as the train goes past. For a moment the person stops being scenery.</p>
+          
+          <p>There is a word for what has just happened, though not an old one. The writer John Koenig coined it for his <em>Dictionary of Obscure Sorrows</em>: <em>sonder</em>, the sudden realisation that every passer-by is living a life as vivid and complicated as your own, with ambitions and routines and worries you will never see, and that you are at most an extra in the background of it. Usually the feeling is about everyone at once, a skyline of windows. But it tends to land hardest on the people we see again and again, because repetition gives a face a place in your week, and <em>sonder</em> reminds you it also has a place in a whole life you cannot see.</p>
+          
+          <p>It is a tender feeling, and for a moment it is enough. Then it starts to ask for something. There are two ready answers. One is to wave it off: <em>they’re just someone I see</em>. The other is to treat the feeling as an instruction: <em>I should say hello. I should ask how they are.</em> Both sound sensible. Both are quietly unsatisfying, because neither is quite what you felt. What you felt was that they are entirely real. That was not a request.</p>
+          
+          <p>The feeling is older than its name. Baudelaire’s “À une passante” (“To a Passer-by”) is a poem about a woman glimpsed in a Paris street for a few seconds and gone, and about how much can be felt for someone who never learns you were there. Koenig gave the feeling a word; crowds have been giving it to people for much longer. We use “familiar stranger” in this issue for the ones who keep passing: known well enough to notice, not well enough to call a friend.</p>
+          
+          <p>This is not a question about loneliness, and it is not a question about making friends. The person at the lobby desk is not a friendship you failed to start. She is a person, a time of day and a small, steady fact in your week.</p>
+          
+          <p>This is the question this issue exists to sit with: <strong>why do we feel a connection with someone we barely know — and why do we assume it has to be upgraded before it counts?</strong></p>
+
+          <blockquote class="bridge">
+            <span class="bridge-tag">Bridge</span>
+            To see what a connection looks like when it is allowed to stay exactly its own size, it helps to look at one that did, for twenty years, across an ocean — and at what it cost the person on one end of it.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- STEP 02 -->
+      <section id="backstory" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">02</span>
+          <span class="sec-tag">Backstory</span>
+        </div>
+        <div class="sec-content">
+          <h2>2. The Backstory</h2>
+          <div class="byline-src">A New York apartment, a London bookshop, and twenty years of letters, 1949–1969</div>
+          
+          <p>In October 1949, a writer in New York named Helene Hanff sat down in her apartment and wrote to a bookshop in London. She had seen its advertisement in a literary review. The shop was Marks &amp; Co, antiquarian booksellers, at 84 Charing Cross Road. Hanff was a working writer with modest means and a taste for old books, and the ones she wanted were hard to find at home and, at the prices she could manage, impossible. She asked whether they could help.</p>
+          
+          <p>The reply came from Frank Doel, the shop’s chief buyer. At first the letters were exactly what you would expect: titles, prices, postage, whether a parcel had arrived. But Hanff wrote the way she talked, quick and outspoken and funny, and Doel’s formal reserve slowly gave way. Other people at the shop began to write to her. She sent food parcels to a Britain still living on rations, including a ham, and the thank-you letters came back from the staff. Doel’s wife, Nora, eventually wrote as well.</p>
+          
+          <p>This went on for about twenty years, and in all that time Hanff and Doel never met. Hanff kept meaning to visit London. Money was short, and by several accounts she disliked travel. Doel never went to New York. The whole relationship lived at the size of a letter: books wanted and books found, news of families, the weather, small jokes, a standing order.</p>
+          
+          <p>In December 1968, Doel died of peritonitis after a burst appendix. Hanff did not know he had been ill. She heard from the shop in the new year. She later gathered the letters into a book, <em>84, Charing Cross Road</em>, published in 1970, which has been read and reread ever since. She did get to London in the end, after the book’s success, when the shop had closed.</p>
+          
+          <p>Notice what the story does and doesn’t contain. It would be easy to call this a friendship, and it was one. But it was a friendship with no meetings, no shared meals, no shared city. It never received the upgrade the ledger demands, and for twenty years nobody seems to have felt it was missing one. What held it in place was not proximity. It was attention: a person reading your letter, and writing back.</p>
+          
+          <p>Our version of this is smaller still, and mostly nameless. It happens in pantries and on flights and at bus stops and lift doors, with no letters at all. But the shape is the same: a connection that is real at its own size, and that no one has asked to be anything else.</p>
+
+          <blockquote class="bridge">
+            <span class="bridge-tag">Bridge</span>
+            Which invites a tidy lesson: the connection worked because it stayed small, so leave small things alone. It’s the obvious reading, and Hanff’s own story complicates it.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- STEP 03 -->
+      <section id="complication" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">03</span>
+          <span class="sec-tag">Complication</span>
+        </div>
+        <div class="sec-content">
+          <h2>3. The Complication</h2>
+          <div class="byline-src">The Case for Saying Something</div>
+          
+          <p>The tidy lesson has real support, but only up to a point. There are four complications, and the issue is only honest if it takes all four seriously.</p>
+          
+          <p>The first is Hanff’s own. Several accounts of her life say she kept putting off the trip to London, because of money and a dislike of travel, until Doel had died. Whatever size the connection was, there was a visit that never happened. So leaving a connection at its own size is not the same as postponing it. Sometimes “just leave it” is a way of not deciding, and sometimes the “not yet” turns out to be “not ever.”</p>
+          
+          <p>The second is that recognition is not warmth. Some familiar strangers are people we are glad to see. Some are people we quietly avoid. And not everyone is comfortable being acknowledged by someone they do not know, often for good reasons, including the plain fact that attention from people they barely know is not always welcome. <em>Sonder</em> has a trap of its own, too: the vivid sense of someone’s whole life tempts us to start writing it for them. All you actually have is a face and a moment; the rest of the life, you wrote yourself. This issue is not an argument for greeting everyone. A nod can be declined, and declining it is fine.</p>
+          
+          <p>The third is that the wellbeing research is smaller than its headlines. The best-known study here, by the psychologists Gillian Sandstrom and Elizabeth Dunn in 2014, found that students were happier and felt a stronger sense of belonging on days when they spoke with more acquaintances than usual. But that study used students and self-reports, and it found a relationship, not a cause: it cannot tell us whether more interaction made people happier, or whether happier people simply chatted more. It measured days, not years of mornings in a lift. The effects are real but modest. And there is a trap. If you nod to someone because it is good for you, you have turned the nod into a means, and a connection that is a means is already being asked to be something else.</p>
+          
+          <p>The fourth is the question this issue began with: why do we think a connection must be upgraded to count? We have two ready-made answers to a feeling with no name, and both are ways of making it disappear.</p>
+          
+          <p>The first is to dismiss it. In a dense city, looking politely past strangers is a skill, one the sociologist Erving Goffman called <em>civil inattention</em>. Practised long enough, it teaches us that a feeling for someone whose name we don’t know must be a mistake. The second is to convert it. Most of us keep a ledger with two columns, stranger and friend, and a feeling with nowhere to sit starts to look like a debt. So we feel pressure to settle it: say <em>let’s keep in touch</em>, make the plan, make it something.</p>
+          
+          <p>The philosopher Simone de Beauvoir offers a useful frame. In <em>The Ethics of Ambiguity</em> (1947), she argued that human life is ambiguous, and that our standing temptation is to escape the ambiguity by collapsing it into one side. We borrow her frame here, not her subject. The familiar stranger is a very small ambiguity: neither nothing nor a friend. To dismiss the connection is to decide it was nothing. To convert it is to decide it is incomplete. Either way, we have refused to let it be what it is.</p>
+          
+          <p>There is a cost to leaving it alone, and it should be named. The nod is not always returned. And the longer a silence has run, the heavier the first hello becomes: someone you have passed for years carries every quiet morning so far, and a stranger carries none.</p>
+          
+          <p>That is the real complication. The trouble is not that small connections are small, or that they might be unwelcome. It is that we own only two boxes, and anything that fits neither gets thrown out. Hanff’s story adds a third thing worth separating from both: a connection can be whole at its own size and still be neglected. The size was never the problem. The delay was.</p>
+
+          <blockquote class="bridge">
+            <span class="bridge-tag">Bridge</span>
+            If the feeling can’t be waved away and shouldn’t be forced into a friendship, the problem changes: not what to do about it, but how to hold a small connection at its own size without putting it off.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- STEP 04 -->
+      <section id="idea" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">04</span>
+          <span class="sec-tag">Idea</span>
+        </div>
+        <div class="sec-content">
+          <h2>4. The Idea</h2>
+          <div class="byline-src">Just a Nod</div>
+          
+          <p>Begin with a gesture you have almost certainly made today: a nod. It is a small, plain thing, over in a second. It asks no question and promises no follow-up. It says only: <em>I see you.</em> And notice what it leaves out. It does not ask for anything back.</p>
+          
+          <p>Call the idea <strong>just a nod</strong>. A connection is unfinished when you can only describe it as “not yet” or “not really.” A connection is whole when “just a nod” is a complete sentence.</p>
+          
+          <p><em>Sonder</em> is the realisation that someone is fully real. Just a nod is what taking that seriously looks like at the same size: you acknowledge them, and you do not need to do more. The feeling asks nothing of you. The nod is simply a way of answering it without turning it into something else.</p>
+          
+          <p>A nod stands for any small, complete exchange: a hello, ten minutes in the pantry, two good hours with the person in the next seat. The word is just the smallest example.</p>
+          
+          <p>The difference is not the contact. The same nod can be either. The difference is whether the connection is waiting to be promoted or demoted before it is allowed to count.</p>
+          
+          <p>That sounds simple, and it is, but it changes three things. The first is that it removes the debt. If the connection is whole at its own size, nothing is owed: no lunch, no promise to keep in touch, no explanation for years of small talk. The second is that it gives the feeling a size. It is not “nothing,” and it is not “almost a friend.” It is a nod-sized thing, and it can be exactly that and still be real.</p>
+          
+          <p>The third is the one Hanff’s story teaches. Her twenty years of letters were whole at letter size; nothing about them needed to become a visit to count. What went wrong was not the size but the postponement. A nod is the opposite of a postponed visit. It is small, it is available now, and it is finished the moment it is done. Being whole at your own size does not excuse you from showing up at that size.</p>
+          
+          <p>An honest limit: this is a stance, not a technique, and it cannot be faked. If you nod to someone in order to open the door to a conversation, you are not holding a connection at its own size; you are holding an unfinished one in disguise. The test is whether you can say <em>that’s all it is</em> without apology and without hunger. If you can, you are not ignoring it and you are not converting it. You are letting it be.</p>
+          
+          <p>The arrangement also runs both ways. You are, for a few people, the colleague in their pantry or the face in their lift. You cannot know how that sits with them, or whether it sits with them at all. What you can do is make it easy to be a small thing: acknowledge what is offered, at the size it was offered, and ask nothing more.</p>
+
+          <blockquote class="bridge">
+            <span class="bridge-tag">Bridge</span>
+            Ideas like this are easy to agree with in the abstract. The harder test is the next morning, at the lift doors, in the half-second before the old reflex arrives.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- STEP 05 -->
+      <section id="practice" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">05</span>
+          <span class="sec-tag">Practice</span>
+        </div>
+        <div class="sec-content">
+          <h2>5. In Practice</h2>
+          <div class="byline-src">Same Size</div>
+          
+          <p>The trouble with the two old answers is that neither feels like a decision. They arrive in the half-second before you speak: <em>we were only colleagues</em>, or <em>I really should make the effort</em>. Each sounds reasonable, even kind. That is exactly why nothing interrupts them.</p>
+          
+          <p>Consider how quietly they accumulate. The nod that doesn’t happen because it would be strange after all this time. The “let’s keep in touch” that neither of you means. The invitation offered awkwardly, to ease the discomfort of a feeling that had no name. Nobody is punished; it simply means that, in each of those moments, a small thing was asked to be bigger or smaller than it was.</p>
+          
+          <p>None of this is an argument for greeting everyone, or for treating every pantry and lift as an opportunity. Plenty of people prefer to be left unnoticed, and a good practice leaves room for that. Nor is it an argument that you stand outside the pattern. In all likelihood, someone is nodding to you right now and wondering what, if anything, to do about it.</p>
+          
+          <p>The Common Places has no interest in turning your commute into a social event. What we are interested in is a small practice with three moves, all of which you can try this week.</p>
+          
+          <ul class="styled-list">
+            <li><strong>When you notice.</strong> Nod once, or give a half-smile, and stop. Do not follow it with “we should catch up sometime,” and do not go looking for their name. If it is not returned, that is also the whole thing. Then watch for the two reflexes, <em>it’s nothing</em> and <em>I should do something about this</em>. You do not need to obey either. You only need to notice them arriving. That includes the moment <em>sonder</em> arrives, the sudden sense of a whole life behind a face. You do not have to do anything with it. It is a reason to be decent at nod size, not a reason to start a conversation.</li>
+            <li><strong>When you are noticed.</strong> The next time someone you barely know acknowledges you, return it at the same size. Do not answer a nod with a conversation, and do not pretend you did not see it. A small gesture should be met with a small gesture. That is what keeps it safe for the next person to offer one.</li>
+            <li><strong>When someone leaves.</strong> This is the one that costs something, and it is the “let’s keep in touch” of every farewell. Skip the “let’s keep in touch” neither of you will act on, and say what is true at the size it was: <em>I’ll miss the pantry chats. Good luck with the new place.</em> If you would honestly like to see them again, say so with a day and a place. That is a different thing, and a fine one. The failure is not the small goodbye. It is the large promise that nobody means.</li>
+          </ul>
+          
+          <p>If you want to run this as an experiment, try it for a week. Each time you hear yourself think <em>it’s only work chat</em> or <em>I should do something about this</em>, make a small mark. Keep a tally if you like. By the end of the week you will probably have a clearer sense of how often a small connection is being quietly dismissed or quietly promoted, and how rarely it is just met where it is.</p>
+          
+          <p>The goal was never to turn faces into friends, or to stop seeing them. It is to let the small thing be small, and to offer it while there is still a face to offer it to. The next time someone leaves your routine and you notice, say what is true at the size it was, and let that be the whole of it.</p>
+        </div>
+      </section>
+
+    </article>
+
+  </main>
+
+  <!-- RIGHT COLUMN: Separate Editorial Signature Panel -->
+  <aside class="signature-panel" aria-label="Editorial Signature">
+    
+    <div class="panel-header">
+      <span class="panel-subtitle">Editorial Signature</span>
+      <h3>Issue Nº010 Notes</h3>
+    </div>
+
+    <!-- One Idea to Keep -->
+    <div class="sig-block">
+      <h4>One Idea to Keep</h4>
+      <blockquote class="pull-quote">
+        “Just a nod. A connection can be whole at its own size without becoming anything more. It only has to be offered while there is still time.”
+      </blockquote>
+    </div>
+
+    <!-- Go Further -->
+    <div class="sig-block">
+      <h4>Go Further</h4>
+      <span class="panel-subtitle" style="margin-bottom: 0.5rem;">Three places to continue the conversation</span>
+      <ul class="panel-links">
+        <li>
+          <a href="https://www.spectator.co.uk/" target="_blank" rel="noopener">
+            <h5>“Literarily a love affair”</h5>
+            <p>Maggie Fergusson, The Spectator (from Slightly Foxed) — A reader’s account of Helene Hanff’s letters to Marks &amp; Co, and of how the staff at 84 Charing Cross Road came, one by one, to join the correspondence.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://journals.sagepub.com/doi/10.1177/0146167214529799" target="_blank" rel="noopener">
+            <h5>“Social Interactions and Well-Being: The Surprising Power of Weak Ties”</h5>
+            <p>Sandstrom &amp; Dunn, Personality and Social Psychology Bulletin — The 2014 studies of students and their daily interactions with acquaintances, worth reading alongside the size of the samples.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.dictionaryofobscuresorrows.com/" target="_blank" rel="noopener">
+            <h5>“Sonder”</h5>
+            <p>John Koenig, The Dictionary of Obscure Sorrows — The word’s original home: the site where Koenig coins names for feelings we have all had and never had a word for.</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- What We Chose Not to Include -->
+    <div class="omission-box">
+      <h4>What We Chose Not to Include</h4>
+      <p>We deliberately left out the large body of advice on how to start conversations with strangers, and on networking and keeping in touch. It can genuinely help, and many readers would like it. But it answers a different question: how to begin a connection, when this issue asks what to do with one that already exists.</p>
+      <p>We also left out the studies that detect familiar strangers at city scale from phone and transit data. They show how widespread the pattern is, but this issue is about the single face you can actually see, not the network behind it. Nor did we quote loneliness statistics, because they would have turned a nod into a remedy. We did not read Hanff and Doel as a love story, though some readers do; the letters do not need it to matter. Nor did we claim that sonder makes us kinder; the feeling arrives on its own, and what follows is a separate matter. And we did not settle whether small contacts are good for you. The research is encouraging and modest, and the idea here does not depend on it.</p>
+      <p class="mission-statement">The Common Places is not trying to turn every face you pass into a friend. It is trying to help you notice, the next time someone is missing from your routine, that a small connection can be whole.</p>
+    </div>
+
+  </aside>
+
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      
+      <!-- Column 1: Colophon & Identity -->
+      <div>
+        <h4>About Us</h4>
+        <div class="footer-brand">The Common Places</div>
+        <p class="colophon">A publication about judgment, curation, and attention — one question per issue, argued properly.</p>
+        <span class="footer-location">Edited in Singapore</span>
+      </div>
+
+      <!-- Column 2: Complete 10-Issue Archive Index -->
+      <div>
+        <h4>Archive Index (001 — 010)</h4>
+        <ul class="issue-index-grid" id="footer-issue-index">
+          <!-- Fallback static links if JS is disabled -->
+          <li><a href="issue-001.html"><span class="idx-num">001</span> The Filter Problem</a></li>
+          <li><a href="issue-002.html"><span class="idx-num">002</span> The Convenience Trap</a></li>
+          <li><a href="issue-003.html"><span class="idx-num">003</span> The Proximity Trap</a></li>
+          <li><a href="issue-004.html"><span class="idx-num">004</span> The Achievement Trap</a></li>
+          <li><a href="issue-005.html"><span class="idx-num">005</span> The Permission Problem</a></li>
+          <li><a href="issue-006.html"><span class="idx-num">006</span> The Apology Economy</a></li>
+          <li><a href="issue-007.html"><span class="idx-num">007</span> The Unprofitable Hour</a></li>
+          <li><a href="issue-008.html"><span class="idx-num">008</span> The Old Light</a></li>
+          <li><a href="issue-009.html"><span class="idx-num">009</span> The Quiet One</a></li>
+          <li><a href="issue-010.html" aria-current="page"><span class="idx-num">010</span> The Familiar Stranger</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 The Common Places.</span>
+      <a href="#" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Update titles here once across your files as you finalize issues
+    const issues = [
+      { num: "001", title: "The Filter Problem",      file: "issue-001.html" },
+      { num: "002", title: "The Convenience Trap",    file: "issue-002.html" },
+      { num: "003", title: "The Proximity Trap",      file: "issue-003.html" },
+      { num: "004", title: "The Achievement Trap",    file: "issue-004.html" },
+      { num: "005", title: "The Permission Problem",  file: "issue-005.html" },
+      { num: "006", title: "The Apology Economy",     file: "issue-006.html" },
+      { num: "007", title: "The Unprofitable Hour",   file: "issue-007.html" },
+      { num: "008", title: "The Old Light",           file: "issue-008.html" },
+      { num: "009", title: "The Quiet One",           file: "issue-009.html" },
+      { num: "010", title: "The Familiar Stranger",   file: "issue-010.html" }
+    ];
+
+    const list = document.getElementById("footer-issue-index");
+    if (!list) return;
+
+    const currentFile = window.location.pathname.split("/").pop() || "issue-010.html";
+
+    list.innerHTML = issues.map(issue => {
+      const isCurrent = currentFile === issue.file;
+      return `
+        <li>
+          <a href="${issue.file}" ${isCurrent ? 'aria-current="page"' : ''}>
+            <span class="idx-num">${issue.num}</span>
+            <span>${issue.title}</span>
+          </a>
+        </li>
+      `;
+    }).join("");
+  })();
+</script>
+</body>
+</html>
