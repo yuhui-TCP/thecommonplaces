@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue Nº011: The Second January — The Common Places</title>
+<meta name="description" content="Why a lapsed resolution feels like a verdict — and what changes when it is only a trial">
+
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM GUIDELINES
+   Palette: Paper (#F4F1EA), Ink (#1A1A18), Gray (#6B6862), Accent (#B08D57 / #C85A32)
+   Typography: Two-family max (Serif headlines/quotes, Sans body/meta/nav)
+   Rules: Hairlines only (1px solid), strictly left-aligned, no cards/shadows
+   ========================================================================== */
+
+:root {
+  --paper: #F4F1EA;
+  --ink: #1A1A18;
+  --gray: #6B6862;
+  --accent: #B08D57; /* Gold accent matching the logo mark */
+  --signal-red: #C85A32; /* Warm desaturated red accent */
+  --rule-color: #D6D2C8;
+  --rule-dark: #1A1A18;
+  
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  --wrap-max: 1280px;
+  --header-height: 80px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px; /* Monocle dense, serious body text */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Global Layout Grid --- */
+.wrap {
+  max-width: var(--wrap-max);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* --- Site Header & Brand Mark Logo --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--rule-color);
+  z-index: 1000;
+  padding: 0.75rem 0;
+}
+
+.site-header .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Typographic Logo based on TCP Logo Horizontal image */
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.brand-logo .logo-top {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--accent);
+  margin-bottom: 3px;
+}
+
+.brand-logo .logo-middle {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.brand-logo .logo-middle .dot-c,
+.brand-logo .logo-middle .dot-n {
+  position: relative;
+}
+
+.brand-logo .logo-middle .dot-c::after {
+  content: "•";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.brand-logo .logo-middle .dot-n::after {
+  content: "•";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.brand-logo .logo-bottom {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.48em;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+nav.primary a {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+  text-decoration: none;
+  margin-left: 2rem;
+  transition: color 0.15s ease;
+}
+
+nav.primary a:hover,
+nav.primary a[aria-current="page"] {
+  color: var(--ink);
+}
+
+/* --- 5-Step Journey Navigation Bar --- */
+.journey-bar {
+  position: sticky;
+  top: 73px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  z-index: 900;
+  padding: 0.6rem 0;
+}
+
+.journey-nav {
+  display: flex;
+  gap: 2.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.journey-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.journey-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  text-decoration: none;
+}
+
+.journey-nav a .num {
+  color: var(--signal-red);
+  font-weight: 700;
+}
+
+.journey-nav a:hover,
+.journey-nav a.active {
+  color: var(--ink);
+}
+
+/* --- Page Layout: Main Flow vs Side Panel --- */
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px; /* Main content vs Dedicated Right Panel */
+  gap: 4rem;
+  align-items: start;
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+/* --- Masthead Section --- */
+.issue-masthead {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.meta-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.issue-masthead h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  line-height: 1.15;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 1.25rem 0;
+  letter-spacing: -0.02em;
+}
+
+.dek {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--gray);
+  max-width: 58ch;
+  margin: 0 0 1.5rem 0;
+}
+
+.manifesto-intro {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink);
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+  margin: 1.5rem 0 2rem 0;
+}
+
+.masthead-spec {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-color);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+}
+
+.masthead-spec span strong {
+  color: var(--ink);
+}
+
+/* --- Editorial 5-Step Flow --- */
+.editorial-section {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 2rem;
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.sec-gutter {
+  font-family: var(--font-sans);
+}
+
+.sec-num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--signal-red);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.sec-tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+  display: block;
+  font-weight: 600;
+}
+
+.sec-content {
+  max-width: 60ch;
+}
+
+.sec-content h2 {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 0.25rem 0;
+  color: var(--ink);
+}
+
+.byline-src {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  margin: 0 0 1.75rem 0;
+  font-weight: 600;
+}
+
+.sec-content p {
+  margin-bottom: 1.25rem;
+}
+
+.sec-content strong {
+  font-weight: 600;
+}
+
+.sec-content em {
+  font-style: italic;
+}
+
+.styled-list {
+  padding-left: 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.styled-list li {
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+/* Bridges */
+blockquote.bridge {
+  margin: 3rem 0 1rem 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.bridge-tag {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SEPARATE RIGHT PANEL: EDITORIAL SIGNATURE
+   ========================================================================== */
+.signature-panel {
+  position: sticky;
+  top: calc(73px + 2rem);
+  border-left: 1px solid var(--ink);
+  padding-left: 2rem;
+}
+
+.panel-header {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.panel-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin: 0 0 0.25rem 0;
+}
+
+.panel-subtitle {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+  display: block;
+  font-weight: 600;
+}
+
+.sig-block {
+  margin-bottom: 2rem;
+}
+
+.sig-block h4 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  margin: 0 0 0.75rem 0;
+}
+
+.pull-quote {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+}
+
+.panel-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.panel-links li {
+  border-bottom: 1px solid var(--rule-color);
+  padding: 0.85rem 0;
+}
+
+.panel-links li:last-child {
+  border-bottom: none;
+}
+
+.panel-links a {
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+}
+
+.panel-links a:hover h5 {
+  color: var(--signal-red);
+}
+
+.panel-links h5 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.25;
+}
+
+.panel-links p {
+  font-size: 12px;
+  color: var(--gray);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.omission-box {
+  background-color: #ECE8DF;
+  border: 1px solid var(--rule-color);
+  padding: 1.25rem;
+  margin-top: 2rem;
+}
+
+.omission-box h4 {
+  color: var(--ink);
+  margin-top: 0;
+  border-bottom: 1px solid var(--rule-color);
+  padding-bottom: 0.5rem;
+}
+
+.omission-box p {
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.5;
+  margin-bottom: 0.85rem;
+}
+
+.omission-box p:last-child {
+  margin-bottom: 0;
+}
+
+.mission-statement {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px !important;
+  color: var(--ink) !important;
+  border-top: 1px solid var(--rule-color);
+  padding-top: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+/* --- Site Footer --- */
+.site-footer {
+  border-top: 1px solid var(--ink);
+  padding: 4rem 0 2.5rem 0;
+  margin-top: 4rem;
+  background-color: var(--paper);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.site-footer h4 {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  margin: 0 0 1rem 0;
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 0.75rem 0;
+  letter-spacing: -0.01em;
+}
+
+.colophon {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gray);
+  max-width: 34ch;
+  margin: 0 0 1.25rem 0;
+}
+
+.footer-location {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Issue Archive Index Grid */
+.issue-index-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.issue-index-grid a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: var(--gray);
+  font-size: 12px;
+  transition: color 0.15s ease;
+}
+
+.issue-index-grid a .idx-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.issue-index-grid a:hover {
+  color: var(--ink);
+}
+
+.issue-index-grid a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.issue-index-grid a[aria-current="page"] .idx-num {
+  color: var(--signal-red);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.55rem;
+}
+
+.footer-links a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+}
+
+/* Bottom Colophon Strip */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.04em;
+}
+
+.back-to-top {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.back-to-top:hover {
+  color: var(--signal-red);
+}
+
+/* --- Responsive Footer --- */
+@media (max-width: 960px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .issue-index-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 960px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .signature-panel {
+    position: static;
+    border-left: none;
+    border-top: 1px solid var(--ink);
+    padding-left: 0;
+    padding-top: 2.5rem;
+  }
+
+  .editorial-section {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .site-footer .row {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap row">
+    <!-- Reconstructed Logo Matching Attachment -->
+    <a href="index.html" class="brand-logo" aria-label="The Common Places">
+      <span class="logo-top">THE</span>
+      <span class="logo-middle"><span class="dot-c">C</span>OMMO<span class="dot-n">N</span></span>
+      <span class="logo-bottom">PLACES</span>
+    </a>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="issue-011.html" aria-current="page">Issue 11</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Sticky 5-Step Journey Bar -->
+<nav class="journey-bar" aria-label="Journey steps in this issue">
+  <div class="wrap journey-nav">
+    <a href="#question" class="active"><span class="num">01</span><span>The Question</span></a>
+    <a href="#backstory"><span class="num">02</span><span>The Backstory</span></a>
+    <a href="#complication"><span class="num">03</span><span>The Complication</span></a>
+    <a href="#idea"><span class="num">04</span><span>The Idea</span></a>
+    <a href="#practice"><span class="num">05</span><span>In Practice</span></a>
+  </div>
+</nav>
+
+<div class="wrap page-grid">
+
+  <!-- LEFT COLUMN: Main Editorial Journey (Steps 1–5) -->
+  <main class="main-column">
+
+    <section class="issue-masthead">
+      <span class="meta-label">ISSUE Nº011 — THE SECOND JANUARY</span>
+      <h1>We treat a failed resolution as a verdict on ourselves, when almost everything else we learn, we expect to get wrong first.</h1>
+      <p class="dek">The Second January — Why a lapsed resolution feels like a verdict — and what changes when it is only a trial</p>
+      
+      <p class="manifesto-intro">
+        <em>For people who have opened last year’s list and quietly written the same line again — and for those who have wondered, somewhere in the second week of January, whether giving up is the only honest answer.</em> We begin with a question — about resolutions, and what a lapse is supposed to mean — then follow the thread through its backstory, its complications, the idea it opens up, and how it takes shape in the real world.
+      </p>
+
+      <div class="masthead-spec">
+        <span>Structure: <strong>5-Step Journey</strong></span>
+        <span>Reading Time: <strong>~15 min</strong></span>
+        <span>Subject: <strong>Resolutions &amp; Trials</strong></span>
+      </div>
+    </section>
+
+    <article class="editorial-flow">
+
+      <!-- STEP 01 -->
+      <section id="question" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">01</span>
+          <span class="sec-tag">Question</span>
+        </div>
+        <div class="sec-content">
+          <h2>1. The Question</h2>
+          <div class="byline-src">Why do we keep writing the same resolution list?</div>
+          
+          <p>Somewhere in your phone or a drawer, there is a record of a promise you made to yourself at the start of a year. Maybe it's a planner with only the first week filled in. Maybe it's an alarm labeled "Run," set for 6 a.m., that you've snoozed every morning since January. Or a note, written in a hopeful mood, that begins with the words "This year I will." You may not have opened it for months, but you know exactly where it is.</p>
+          
+          <p>Most of us treat these leftovers as quiet proof of something: that we start things and don't finish them, that our good intentions never last. The person who wrote the list is someone you last saw a year ago, more hopeful than the person reading it now. And by the second week of January, you've usually added another entry to the file you keep on yourself: <em>I did it again.</em></p>
+          
+          <p>What is odd is how differently we treat almost everything else we learn. A first attempt at a new recipe, an unfamiliar route to work or a few phrases in a new language is expected to be rough, and nobody concludes from a burnt first loaf that they are not a person who bakes. But a resolution, which is only a decision to try something over a stretch of time, arrives with a verdict already attached. Keep it up and you are someone who can. Slip, and you are someone who can’t.</p>
+          
+          <p>There are two ready answers to a lapse, and both are quietly unsatisfying. One is to stop making resolutions at all: they are a ritual, they never last, and anyone who still makes them is fooling themselves. The other is to make a bigger and sterner one next year, as if the problem had been a shortage of resolve. Both sound sensible. Both accept the verdict. They only disagree about what to do after it has been delivered.</p>
+          
+          <p>This is not a question about discipline, and it is not an argument for or against self-improvement. The person whose "Run" alarm has been snoozed since January is not a case study in weak willpower. They made a plan, had a rough week, and then judged their whole character on the strength of it. As we will see, one rough week is far too little evidence to judge by.</p>
+          
+          <p>This is the question this issue exists to sit with: <strong>why do we treat a failed resolution as a verdict — and what changes if we treat it as something closer to a first try?</strong></p>
+
+          <blockquote class="bridge">
+            <span class="bridge-tag">Bridge</span>
+            To see what a resolution looks like when the miss is expected, it helps to look at a man who set himself a different kind of task — and who was unusually honest about how it went.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- STEP 02 -->
+      <section id="backstory" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">02</span>
+          <span class="sec-tag">Backstory</span>
+        </div>
+        <div class="sec-content">
+          <h2>2. The Backstory</h2>
+          <div class="byline-src">A software engineer, a rut, and a month at a time, 2010–2011</div>
+          
+          <p>In March 2011, a Google engineer named Matt Cutts walked onto a TED stage and spoke for about three minutes. He worked on search, and the talk was not about his work. It was about a rut.</p>
+          
+          <p>A few years earlier, he explained, he had felt stuck. His days had a shape he had not chosen, and the things he meant to do someday stayed in the someday pile. So he borrowed an idea from a television series called <em>30 Days</em>, made by the filmmaker Morgan Spurlock, in which people spend a month living a different life. Cutts shrank it to something a person could do without changing jobs or countries. Pick one thing you have always meant to try, and do it for thirty days.</p>
+          
+          <p>He chose the length for a practical reason rather than a scientific one. A month is easy to remember, and when a new one starts it feels natural to start something with it. He has also said, cheerfully, that the figures people quote for forming a habit are odd numbers anyway. The month was a container, not a claim.</p>
+          
+          <p>Some of the trials changed him. He began cycling to work, which he says he would never have done before. As the challenges got harder, he says, his confidence grew, and he went from thinking of himself as a desk-bound computer person to someone who, the year before the talk, climbed Mount Kilimanjaro. One November he joined the many thousands who try to write a fifty-thousand-word novel in a month. The arithmetic is plain: about 1,667 words a day, and his rule was not to go to sleep until the day’s words were done. He finished. The novel, he reports, is awful. For the rest of his life, though, he can say he has written one.</p>
+          
+          <p>Others did not take. He tried a month of meditation, fifteen minutes a day, and found that awful too; he tried going vegan for a month. He is quick to say that plenty of the trials did not stick. Asked in a later radio interview whether the experiments had made him perfect, he said no, and he said it twice.</p>
+          
+          <p>Notice what the story does and doesn’t contain. It would be easy to tell it as a triumph of willpower, and Cutts does not. There is no vow, no streak to protect, no moment of failure that has to be explained away. There is a small, specific thing, a start date and an end date, and a result at the end: it stuck, it didn’t, or it was fine to have tried. The awful novel and the awful month of meditation did not count against him, because nothing had been staked on them except thirty days.</p>
+          
+          <p>Our version of this is mostly the opposite. A resolution made on the first of January has no end date and no review. It is a permanent description of who you intend to be, and it is judged continuously, every morning, by the person who made it. The only available verdicts are kept and failed. A thirty-day trial has a third: tried.</p>
+
+          <blockquote class="bridge">
+            <span class="bridge-tag">Bridge</span>
+            Which invites a tidy lesson: turn every resolution into a trial, and failure disappears. It is the obvious reading, and the evidence complicates it.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- STEP 03 -->
+      <section id="complication" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">03</span>
+          <span class="sec-tag">Complication</span>
+        </div>
+        <div class="sec-content">
+          <h2>3. The Complication</h2>
+          <div class="byline-src">The Case for Staying the Course</div>
+          
+          <p>The tidy lesson has real support, but only up to a point. There are four complications, and the issue is only honest if it takes all four seriously.</p>
+          
+          <p>The first is that commitment works. The psychologist John Norcross has spent decades following people who make resolutions, partly because the first of January is a rare day when so many people begin a change on the same date. His research suggests that nearly 60 percent of resolvers have dropped their resolutions by the six-month mark, and in one study that tracked 200 adults for two years, about 19 percent were still keeping them at the end. But people who had genuinely committed to acting were around ten times more likely to succeed than people who wanted to change but were not yet ready to act. “Resolutions deserve a little more respect,” he says. So a trial can turn into an alibi. Everyone who has tried to change something knows the voice that says it’s only an experiment while the hand reaches for the old habit. A trial you never commit to is a wish with a deadline.</p>
+          
+          <p>The second is that thirty days is a convenient number, not a finding. Cutts is candid about this, and the research agrees. The popular claim that a habit takes twenty-one days traces back to a plastic surgeon, Maxwell Maltz, who noticed in the 1950s that patients seemed to need about three weeks to get used to a new face, and who wrote in 1960 that old mental images need a minimum of about twenty-one days to dissolve. Somewhere in the retelling, the minimum became a rule. When the psychologist Phillippa Lally and her colleagues at University College London followed 96 volunteers who each chose a small daily behaviour, such as eating a piece of fruit with lunch, the average time to reach peak automaticity was 66 days, and the range ran from 18 days to an estimated 254. A thirty-day trial will therefore often end before a habit has formed. The end date is for the verdict on the trial, not a promise about the habit, and some habits will need more than one trial.</p>
+          
+          <p>The third is the storyteller. Cutts is an engineer who is good at three minutes on a stage, and his evidence is his own account. There is no study here, only a man reporting that it worked for him, and the people who share such stories tend to be the ones for whom it did. The awful novel is a charming detail, and it is easier to laugh at a bad first novel when the other trials went well. There is a quieter risk too: a life of thirty-day challenges can become its own restlessness, always starting something and never staying with anything long enough for it to be tested.</p>
+          
+          <p>The fourth is the question this issue began with: why do we treat a lapse as a verdict? The evidence for the verdict turns out to be thin. In two decades of research on people who resolve to quit smoking, the psychologist Alan Marlatt found that those who slipped once and concluded they simply lacked willpower tended to give up, while those who asked what had led to the slip, a particular friend or a particular situation, were better placed to avoid the same trap next time. In Lally’s study, missing a single day did not materially affect how a habit formed. A single miss is mostly noise, and we treat it as a signature.</p>
+          
+          <p>That is the real complication. The trouble is not that we lapse, or that trials can be abused. It is that the verdict is delivered long before the evidence. We rule on a resolution in the second week of January, on the strength of one bad morning, when the research suggests the matter will not be settled for months, and that the lapse itself is some of the evidence worth reading.</p>
+
+          <blockquote class="bridge">
+            <span class="bridge-tag">Bridge</span>
+            If a lapse isn’t a verdict, and a trial isn’t an alibi, the problem changes: not how to keep a resolution, but when and how to judge one.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- STEP 04 -->
+      <section id="idea" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">04</span>
+          <span class="sec-tag">Idea</span>
+        </div>
+        <div class="sec-content">
+          <h2>4. The Idea</h2>
+          <div class="byline-src">Try Lah</div>
+          
+          <p>Begin with a phrase you have almost certainly heard this week: <em>try lah</em>. It is what someone says when you are hesitating over an unfamiliar dish, a new app or a language you are nervous about using. It is small and cheerful, and it asks for very little. Go ahead. Nobody is keeping score. We’ll see.</p>
+          
+          <p>Call the idea <strong>try lah</strong>. A resolution is unfinished when you can only describe it as kept or failed. It is whole when “try lah” is a complete answer: I am trying this, until a date I can name, and I will decide then.</p>
+          
+          <p>The phrase does something the word resolution cannot. Resolution sounds like resolve, and a failed resolve is a failure of character. Try is a statement about an afternoon, or a month. The first can be failed. The second can only be completed.</p>
+          
+          <p>The calendar here already has the second half of this built in. Many of us get two new years, about five weeks apart: the first of January, and Chinese New Year, which in 2027 falls on 6 February. The first is for making the promise. The second is a natural date to ask how the trial went, and to keep it, change it or let it go. That is the second January.</p>
+          
+          <p>That sounds simple, and it is, but it changes three things. The first is that it moves the verdict. The ruling that used to arrive in the second week of January now waits for the review date, by which time there is something to judge. The second is that a lapse becomes information. A missed day is no longer proof of anything; it is a note about where, when and with whom the plan came apart, the kind of question Marlatt’s successful quitters were asking. The third is that unfinished things carry forward. A trial that did not stick is not deleted. It goes into next year’s list by name, with what you learned from it attached, a rehearsal for the one that does.</p>
+          
+          <p>An honest limit: this is a stance with a calendar, not a mood, and it cannot be faked. The research is clear that commitment matters, so <em>try lah</em> does not mean doing it halfheartedly. During the trial you act as though you were fully committed: you do the thing on the days you said you would. What you hold back is the verdict. If you say <em>try lah</em> in order never to decide, it is the old someday in a friendlier voice. The test is whether you can name the date you will judge it and what you will look at when you do.</p>
+          
+          <p>The arrangement runs both ways. Other people’s resolutions are trials too, though they will rarely say so. You cannot know how a friend’s attempt is going or how much they have staked on it. What you can do is make it easy for it to be a small thing: ask how it is going, not whether they are still keeping it, and leave room for the answer to be that it didn’t suit them.</p>
+
+          <blockquote class="bridge">
+            <span class="bridge-tag">Bridge</span>
+            Ideas like this are easy to agree with in December. The harder test is the second week of January, on the morning after the first missed day.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- STEP 05 -->
+      <section id="practice" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">05</span>
+          <span class="sec-tag">Practice</span>
+        </div>
+        <div class="sec-content">
+          <h2>5. In Practice</h2>
+          <div class="byline-src">The Review Date</div>
+          
+          <p>The trouble with a lapse is that it never feels like a decision. It arrives in an ordinary moment, as a thought that sounds like honesty: <em>I’ve already missed it, so there’s no point</em>, or <em>I’ll start properly on Monday</em>. Each sounds reasonable, even realistic. That is exactly why nothing interrupts it.</p>
+          
+          <p>Consider how quietly it accumulates. The missed day that turns into a missed week because the streak is already broken. The restart that is postponed to the first of next month, or to the next January. The list rewritten each year without anyone asking what happened to the last one. Nobody is punished; it simply means that, in each of those moments, a small trial was asked to carry the weight of a verdict.</p>
+          
+          <p>None of this is an argument for lowering your standards, or for treating every resolution as a game. Some things are worth a real commitment, and a good practice leaves room for that. Nor is it a case for collecting trials, a new one every month, as a way of never staying with anything. The Common Places has no interest in turning your year into a project plan. What we are interested in is a small practice with three moves, all of which you can begin this week.</p>
+          
+          <ul class="styled-list">
+            <li><strong>Before you write this year’s list.</strong> Open last year’s. Mark what survived, even partly, even for a few weeks, and carry it forward by name. Cross out only what you will not miss. Notice the pull to write the same line again in bigger words, and the opposite pull to write nothing at all. You do not have to obey either. You only have to notice that the person who wrote the old list was making a first try, not a final statement.</li>
+            <li><strong>When you start.</strong> Shrink it to a trial: one thing, small enough to survive a bad week. Write down three items: when it begins, when you will review it, and the one question you will ask on that day — did this suit me, and what got in the way? If you have a second new year, use it; Chinese New Year works well, five weeks or so after the first. Otherwise pick any date you can name. Until then, do the thing on the days you said you would, and hold the verdict. When you miss a day, write one line about what was happening: where you were, who was there, what time it was, and nothing else. It is a note, not a ruling.</li>
+            <li><strong>When someone asks.</strong> The question comes every January: <em>so, what’s your resolution?</em> Answer at trial size: <em>I’m trying X until Chinese New Year, try lah.</em> It lowers the stakes for you and gives the other person an easy way in. And when they tell you theirs, ask how the trial is going, not whether they are still keeping it.</li>
+          </ul>
+          
+          <p>If you want to run this as an experiment, try it with a single resolution. Keep a short tally of the days you missed and a line on why. At the review date, read the tally before you read your mood. By then you will probably have a clearer sense of whether the trial failed, or whether it was simply judged too early.</p>
+          
+          <p>The goal was never to make you a person who never lapses. It is to let the verdict wait for the evidence, and to give a first try a second January. The next time a resolution slips, ask what the evidence says so far, and decide on the day you named.</p>
+        </div>
+      </section>
+
+    </article>
+
+  </main>
+
+  <!-- RIGHT COLUMN: Separate Editorial Signature Panel -->
+  <aside class="signature-panel" aria-label="Editorial Signature">
+    
+    <div class="panel-header">
+      <span class="panel-subtitle">Editorial Signature</span>
+      <h3>Issue Nº011 Notes</h3>
+    </div>
+
+    <!-- One Idea to Keep -->
+    <div class="sig-block">
+      <h4>One Idea to Keep</h4>
+      <blockquote class="pull-quote">
+        “Try lah. A resolution is a trial, not a verdict: do the thing, and hold the judgement until a date you have named.”
+      </blockquote>
+    </div>
+
+    <!-- Go Further -->
+    <div class="sig-block">
+      <h4>Go Further</h4>
+      <span class="panel-subtitle" style="margin-bottom: 0.5rem;">Three places to continue the conversation</span>
+      <ul class="panel-links">
+        <li>
+          <a href="https://www.ted.com/talks/matt_cutts_try_something_new_for_30_days" target="_blank" rel="noopener">
+            <h5>“Try something new for 30 days”</h5>
+            <p>Matt Cutts, TED2011 — The three-minute talk at the centre of this issue, worth watching alongside the fact that its evidence is one person’s account.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.apa.org/monitor/jan04/solutions" target="_blank" rel="noopener">
+            <h5>“Solutions to resolution dilution”</h5>
+            <p>Sadie F. Dingfelder, Monitor on Psychology (American Psychological Association) — A 2004 account of John Norcross’s and Alan Marlatt’s research on resolution-makers, and on what separates a lapse from a relapse.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://onlinelibrary.wiley.com/doi/10.1002/ejsp.674" target="_blank" rel="noopener">
+            <h5>“How are habits formed: Modelling habit formation in the real world”</h5>
+            <p>Phillippa Lally and colleagues, European Journal of Social Psychology — The 96-volunteer study behind the 66-day figure. Read the range, not just the average, and note how little a single missed day mattered.</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- What We Chose Not to Include -->
+    <div class="omission-box">
+      <h4>What We Chose Not to Include</h4>
+      <p>We deliberately left out the large body of advice on habit trackers, streak mechanics, planners and goal-setting systems. It can genuinely help, and many readers will want it. But it answers a different question — how to keep a resolution — when this issue asks what a lapse is supposed to mean.</p>
+      <p>We also left out weight-loss and fitness goals as examples, though they are among the most common resolutions; the issue is about the lapse, not the goal, and we did not want it to become advice about a body. Nor did we repeat the predictions that circulate each January about the day most people quit; they come from app activity, not from studies of resolutions. We did not claim that thirty days is the right length, because the research says habits take longer and vary widely, and the idea here does not depend on any number. And we did not settle whether trials beat all-in commitments; the evidence is that commitment matters, and try lah keeps it.</p>
+      <p class="mission-statement">The Common Places is not trying to make you a person who never lapses. It is trying to help you notice, the next time a resolution slips, that you may be looking at the middle of a trial and not the end of a verdict.</p>
+    </div>
+
+  </aside>
+
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      
+      <!-- Column 1: Colophon & Identity -->
+      <div>
+        <h4>About Us</h4>
+        <div class="footer-brand">The Common Places</div>
+        <p class="colophon">A publication about judgment, curation, and attention — one question per issue, argued properly.</p>
+        <span class="footer-location">Edited in Singapore</span>
+      </div>
+
+      <!-- Column 2: Complete 11-Issue Archive Index -->
+      <div>
+        <h4>Archive Index (001 — 011)</h4>
+        <ul class="issue-index-grid" id="footer-issue-index">
+          <!-- Fallback static links if JS is disabled -->
+          <li><a href="issue-001.html"><span class="idx-num">001</span> The Filter Problem</a></li>
+          <li><a href="issue-002.html"><span class="idx-num">002</span> The Convenience Trap</a></li>
+          <li><a href="issue-003.html"><span class="idx-num">003</span> The Proximity Trap</a></li>
+          <li><a href="issue-004.html"><span class="idx-num">004</span> The Achievement Trap</a></li>
+          <li><a href="issue-005.html"><span class="idx-num">005</span> The Permission Problem</a></li>
+          <li><a href="issue-006.html"><span class="idx-num">006</span> The Apology Economy</a></li>
+          <li><a href="issue-007.html"><span class="idx-num">007</span> The Unprofitable Hour</a></li>
+          <li><a href="issue-008.html"><span class="idx-num">008</span> The Old Light</a></li>
+          <li><a href="issue-009.html"><span class="idx-num">009</span> The Quiet One</a></li>
+          <li><a href="issue-010.html"><span class="idx-num">010</span> The Familiar Stranger</a></li>
+          <li><a href="issue-011.html" aria-current="page"><span class="idx-num">011</span> The Second January</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 The Common Places.</span>
+      <a href="#" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Update titles here once across your files as you finalize issues
+    const issues = [
+      { num: "001", title: "The Filter Problem",      file: "issue-001.html" },
+      { num: "002", title: "The Convenience Trap",    file: "issue-002.html" },
+      { num: "003", title: "The Proximity Trap",      file: "issue-003.html" },
+      { num: "004", title: "The Achievement Trap",    file: "issue-004.html" },
+      { num: "005", title: "The Permission Problem",  file: "issue-005.html" },
+      { num: "006", title: "The Apology Economy",     file: "issue-006.html" },
+      { num: "007", title: "The Unprofitable Hour",   file: "issue-007.html" },
+      { num: "008", title: "The Old Light",           file: "issue-008.html" },
+      { num: "009", title: "The Quiet One",           file: "issue-009.html" },
+      { num: "010", title: "The Familiar Stranger",   file: "issue-010.html" },
+      { num: "011", title: "The Second January",      file: "issue-011.html" }
+    ];
+
+    const list = document.getElementById("footer-issue-index");
+    if (!list) return;
+
+    const currentFile = window.location.pathname.split("/").pop() || "issue-011.html";
+
+    list.innerHTML = issues.map(issue => {
+      const isCurrent = currentFile === issue.file;
+      return `
+        <li>
+          <a href="${issue.file}" ${isCurrent ? 'aria-current="page"' : ''}>
+            <span class="idx-num">${issue.num}</span>
+            <span>${issue.title}</span>
+          </a>
+        </li>
+      `;
+    }).join("");
+  })();
+</script>
+</body>
+</html>
+```[cite: 1, 2]
