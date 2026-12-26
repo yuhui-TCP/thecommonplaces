@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue Nº012: I Had It Wrong — The Common Places</title>
+<meta name="description" content="Why changing our mind feels like losing, and what it looks like when it doesn’t">
+
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM GUIDELINES
+   Palette: Paper (#F4F1EA), Ink (#1A1A18), Gray (#6B6862), Accent (#B08D57 / #C85A32)
+   Typography: Two-family max (Serif headlines/quotes, Sans body/meta/nav)
+   Rules: Hairlines only (1px solid), strictly left-aligned, no cards/shadows
+   ========================================================================== */
+
+:root {
+  --paper: #F4F1EA;
+  --ink: #1A1A18;
+  --gray: #6B6862;
+  --accent: #B08D57; /* Gold accent matching the logo mark */
+  --signal-red: #C85A32; /* Warm desaturated red accent */
+  --rule-color: #D6D2C8;
+  --rule-dark: #1A1A18;
+  
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  --wrap-max: 1280px;
+  --header-height: 80px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px; /* Monocle dense, serious body text */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Global Layout Grid --- */
+.wrap {
+  max-width: var(--wrap-max);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* --- Site Header & Brand Mark Logo --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--rule-color);
+  z-index: 1000;
+  padding: 0.75rem 0;
+}
+
+.site-header .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Typographic Logo based on TCP Logo Horizontal image */
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.brand-logo .logo-top {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--accent);
+  margin-bottom: 3px;
+}
+
+.brand-logo .logo-middle {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.brand-logo .logo-middle .dot-c,
+.brand-logo .logo-middle .dot-n {
+  position: relative;
+}
+
+.brand-logo .logo-middle .dot-c::after {
+  content: "•";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.brand-logo .logo-middle .dot-n::after {
+  content: "•";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.brand-logo .logo-bottom {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.48em;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+nav.primary a {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+  text-decoration: none;
+  margin-left: 2rem;
+  transition: color 0.15s ease;
+}
+
+nav.primary a:hover,
+nav.primary a[aria-current="page"] {
+  color: var(--ink);
+}
+
+/* --- 5-Step Journey Navigation Bar --- */
+.journey-bar {
+  position: sticky;
+  top: 73px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  z-index: 900;
+  padding: 0.6rem 0;
+}
+
+.journey-nav {
+  display: flex;
+  gap: 2.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.journey-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.journey-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  text-decoration: none;
+}
+
+.journey-nav a .num {
+  color: var(--signal-red);
+  font-weight: 700;
+}
+
+.journey-nav a:hover,
+.journey-nav a.active {
+  color: var(--ink);
+}
+
+/* --- Page Layout: Main Flow vs Side Panel --- */
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px; /* Main content vs Dedicated Right Panel */
+  gap: 4rem;
+  align-items: start;
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+/* --- Masthead Section --- */
+.issue-masthead {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.meta-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.issue-masthead h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  line-height: 1.15;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 1.25rem 0;
+  letter-spacing: -0.02em;
+}
+
+.dek {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--gray);
+  max-width: 58ch;
+  margin: 0 0 1.5rem 0;
+}
+
+.manifesto-intro {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink);
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+  margin: 1.5rem 0 2rem 0;
+}
+
+.masthead-spec {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-color);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+}
+
+.masthead-spec span strong {
+  color: var(--ink);
+}
+
+/* --- Editorial 5-Step Flow --- */
+.editorial-section {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 2rem;
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.sec-gutter {
+  font-family: var(--font-sans);
+}
+
+.sec-num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--signal-red);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.sec-tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+  display: block;
+  font-weight: 600;
+}
+
+.sec-content {
+  max-width: 60ch;
+}
+
+.sec-content h2 {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 0.25rem 0;
+  color: var(--ink);
+}
+
+.byline-src {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  margin: 0 0 1.75rem 0;
+  font-weight: 600;
+}
+
+.sec-content p {
+  margin-bottom: 1.25rem;
+}
+
+.sec-content strong {
+  font-weight: 600;
+}
+
+.sec-content em {
+  font-style: italic;
+}
+
+.styled-list {
+  padding-left: 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.styled-list li {
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+/* Bridges */
+blockquote.bridge {
+  margin: 3rem 0 1rem 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.bridge-tag {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SEPARATE RIGHT PANEL: EDITORIAL SIGNATURE
+   ========================================================================== */
+.signature-panel {
+  position: sticky;
+  top: calc(73px + 2rem);
+  border-left: 1px solid var(--ink);
+  padding-left: 2rem;
+}
+
+.panel-header {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.panel-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin: 0 0 0.25rem 0;
+}
+
+.panel-subtitle {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+  display: block;
+  font-weight: 600;
+}
+
+.sig-block {
+  margin-bottom: 2rem;
+}
+
+.sig-block h4 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  margin: 0 0 0.75rem 0;
+}
+
+.pull-quote {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+}
+
+.panel-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.panel-links li {
+  border-bottom: 1px solid var(--rule-color);
+  padding: 0.85rem 0;
+}
+
+.panel-links li:last-child {
+  border-bottom: none;
+}
+
+.panel-links a {
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+}
+
+.panel-links a:hover h5 {
+  color: var(--signal-red);
+}
+
+.panel-links h5 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.25;
+}
+
+.panel-links p {
+  font-size: 12px;
+  color: var(--gray);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.omission-box {
+  background-color: #ECE8DF;
+  border: 1px solid var(--rule-color);
+  padding: 1.25rem;
+  margin-top: 2rem;
+}
+
+.omission-box h4 {
+  color: var(--ink);
+  margin-top: 0;
+  border-bottom: 1px solid var(--rule-color);
+  padding-bottom: 0.5rem;
+}
+
+.omission-box p {
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.5;
+  margin-bottom: 0.85rem;
+}
+
+.omission-box p:last-child {
+  margin-bottom: 0;
+}
+
+.mission-statement {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px !important;
+  color: var(--ink) !important;
+  border-top: 1px solid var(--rule-color);
+  padding-top: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+/* --- Site Footer --- */
+.site-footer {
+  border-top: 1px solid var(--ink);
+  padding: 4rem 0 2.5rem 0;
+  margin-top: 4rem;
+  background-color: var(--paper);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.site-footer h4 {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal-red);
+  margin: 0 0 1rem 0;
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 0.75rem 0;
+  letter-spacing: -0.01em;
+}
+
+.colophon {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gray);
+  max-width: 34ch;
+  margin: 0 0 1.25rem 0;
+}
+
+.footer-location {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Issue Archive Index Grid */
+.issue-index-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.issue-index-grid a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: var(--gray);
+  font-size: 12px;
+  transition: color 0.15s ease;
+}
+
+.issue-index-grid a .idx-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.issue-index-grid a:hover {
+  color: var(--ink);
+}
+
+.issue-index-grid a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.issue-index-grid a[aria-current="page"] .idx-num {
+  color: var(--signal-red);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.55rem;
+}
+
+.footer-links a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+}
+
+/* Bottom Colophon Strip */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 0.04em;
+}
+
+.back-to-top {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.back-to-top:hover {
+  color: var(--signal-red);
+}
+
+/* --- Responsive Footer --- */
+@media (max-width: 960px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .issue-index-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 960px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .signature-panel {
+    position: static;
+    border-left: none;
+    border-top: 1px solid var(--ink);
+    padding-left: 0;
+    padding-top: 2.5rem;
+  }
+
+  .editorial-section {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .site-footer .row {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap row">
+    <!-- Reconstructed Logo Matching Attachment -->
+    <a href="index.html" class="brand-logo" aria-label="The Common Places">
+      <span class="logo-top">THE</span>
+      <span class="logo-middle"><span class="dot-c">C</span>OMMO<span class="dot-n">N</span></span>
+      <span class="logo-bottom">PLACES</span>
+    </a>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="issue-012.html" aria-current="page">Issue 12</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Sticky 5-Step Journey Bar -->
+<nav class="journey-bar" aria-label="Journey steps in this issue">
+  <div class="wrap journey-nav">
+    <a href="#question" class="active"><span class="num">01</span><span>The Question</span></a>
+    <a href="#backstory"><span class="num">02</span><span>The Backstory</span></a>
+    <a href="#complication"><span class="num">03</span><span>The Complication</span></a>
+    <a href="#idea"><span class="num">04</span><span>The Idea</span></a>
+    <a href="#practice"><span class="num">05</span><span>In Practice</span></a>
+  </div>
+</nav>
+
+<div class="wrap page-grid">
+
+  <!-- LEFT COLUMN: Main Editorial Journey (Steps 1–5) -->
+  <main class="main-column">
+
+    <section class="issue-masthead">
+      <span class="meta-label">ISSUE Nº012 — I HAD IT WRONG</span>
+      <h1>Everyone gets things wrong. What many of us find hard is saying so out loud.</h1>
+      <p class="dek">I Had It Wrong — Why changing our mind feels like losing, and what it looks like when it doesn’t</p>
+      
+      <p class="manifesto-intro">
+        <em>For people who have carried on arguing a point they had already stopped believing — and for those who have quietly deleted a message in the group chat and wondered whether saying “I had it wrong” would really have been so hard.</em> We begin with a question — about changing our minds, and why it can feel like losing — then follow the thread through its backstory, its complications, the idea it opens up, and how it takes shape in the real world.
+      </p>
+
+      <div class="masthead-spec">
+        <span>Structure: <strong>5-Step Journey</strong></span>
+        <span>Reading Time: <strong>~10 min</strong></span>
+        <span>Subject: <strong>Changing Your Mind</strong></span>
+      </div>
+    </section>
+
+    <article class="editorial-flow">
+
+      <!-- STEP 01 -->
+      <section id="question" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">01</span>
+          <span class="sec-tag">Question</span>
+        </div>
+        <div class="sec-content">
+          <h2>1. The Question</h2>
+          <div class="byline-src">Why is it so hard to say we were wrong?</div>
+          
+          <p>You told the family group chat that the shop was closed on Mondays. You told a colleague the meeting was on the third floor. You said, with great confidence, that a certain film was made before you were born. Then you found out otherwise.</p>
+          
+          <p>Small mistakes like these should cost nothing. Yet something in us tightens. We say “but last time it was like that,” or “that’s what I heard.” Sometimes we just go quiet and let the chat move on.</p>
+          
+          <p>The bigger the matter, the tighter it gets. A view about money, work, a person or how to raise a child is harder to give up, because we have said it aloud. People heard us. Changing it now can feel like admitting we were careless, or not very bright.</p>
+          
+          <p>So the belief stops being something we hold and starts being something we are. An attack on the idea feels like an attack on us, and we defend it even while we begin to doubt it.</p>
+          
+          <p>This is the question this issue sits with: <strong>why does changing our mind feel like losing?</strong></p>
+
+          <blockquote class="bridge">
+            <span class="bridge-tag">Bridge</span>
+            To see another way of doing it, it helps to watch someone who had a lot to lose.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- STEP 02 -->
+      <section id="backstory" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">02</span>
+          <span class="sec-tag">Backstory</span>
+        </div>
+        <div class="sec-content">
+          <h2>2. The Backstory</h2>
+          <div class="byline-src">A chemist, a Nobel Prize and a short message, 2018 to 2020</div>
+          
+          <p>In 2018, the American scientist Frances Arnold won a share of the Nobel Prize in Chemistry. Her work was on guiding enzymes, the tiny helpers inside living things, to evolve so that they can do new jobs. It is about the highest honour a chemist can receive.</p>
+          
+          <p>In May 2019, her team published a paper in the journal <em>Science</em>. It reported a new way of using enzymes to build a kind of chemical ring found in antibiotics such as penicillin.</p>
+          
+          <p>Then the trouble began. The results could not be repeated. When the team looked more closely, the records did not properly support what the paper had claimed. They asked for the paper to be withdrawn. In science this is called a retraction.</p>
+          
+          <p>A retraction can happen quietly, as a short notice in a journal that few people read. On 2 January 2020, Arnold announced it herself, on Twitter. She said it was painful to admit, apologised, and wrote that she had been busy and “did not do my job well.”</p>
+          
+          <p>Look at what is missing. There is no long explanation and no “mistakes were made.” Others had worked on the paper, but she spoke about her own part. She said what was wrong, what she had done, and stopped.</p>
+          
+          <p>Many scientists replied to praise her. She could not have known for certain that they would.</p>
+
+          <blockquote class="bridge">
+            <span class="bridge-tag">Bridge</span>
+            The easy lesson is to own up and people will respect you. It is not always so simple.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- STEP 03 -->
+      <section id="complication" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">03</span>
+          <span class="sec-tag">Complication</span>
+        </div>
+        <div class="sec-content">
+          <h2>3. The Complication</h2>
+          <div class="byline-src">The case for holding on</div>
+          
+          <p>There are good reasons people hesitate, and this issue would not be honest if it skipped them.</p>
+          
+          <p>Not every room is kind. Arnold had a Nobel Prize. A new hire who says “I had it wrong” in front of the boss stands on thinner ground. In some homes and offices, a mistake is remembered long after the admission is forgotten.</p>
+          
+          <p>Changing too easily is a problem too. A person who drops a view the moment someone frowns has not learnt anything. They have only given in. The point is to move when the reasons move, not when the voice gets louder.</p>
+          
+          <p>We may be overestimating the damage. In a 2015 study, Adam Fetterman and Kai Sassenberg asked 281 scientists to imagine that another team had failed to repeat a finding. The scientists judged the person who admitted being wrong more kindly than the one who did not. They also tended to expect more harm to their own name than others said they would see. This was an imagined situation, and only among scientists, so it cannot tell us how your family or your office will react. It does suggest that our fear is not a perfect guide.</p>
+          
+          <p>Being wrong does not feel like anything. The writer Kathryn Schulz points out that before we notice a mistake, being wrong feels exactly like being right. The bad feeling arrives only when we find out. So the discomfort is not proof that we did something shameful. Often it is just the moment of finding out.</p>
+
+          <blockquote class="bridge">
+            <span class="bridge-tag">Bridge</span>
+            We cannot promise a kind room. We can change what we do in the first few seconds.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- STEP 04 -->
+      <section id="idea" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">04</span>
+          <span class="sec-tag">Idea</span>
+        </div>
+        <div class="sec-content">
+          <h2>4. The Idea</h2>
+          <div class="byline-src">Oh, Is It?</div>
+          
+          <p>You have heard it many times: <em>oh, is it?</em> Someone says the stall has moved, or the rule has changed, and the reply comes back, light and curious.</p>
+          
+          <p>It can be said with a raised eyebrow, meaning I don’t believe you. Here we mean the other one: the open one, which means tell me more.</p>
+          
+          <p>Call the idea <strong>oh, is it?</strong> Before you defend what you said, let the new information in. You are not agreeing yet. You are only agreeing to look.</p>
+          
+          <p>This small pause does three things. It gives you time, so that your pride does not answer first. It separates you from your view: the view can be wrong without you being foolish. And it makes the next sentence easier. After “oh, is it?”, saying “then I had it wrong” is a short step. After “no lah, I’m sure”, it is a long climb down.</p>
+          
+          <p>It also works the other way round. When someone else changes their mind, we can make that easy or hard. “See, I told you” makes them sorry they admitted it. A simple “ah, okay” lets them move without losing face.</p>
+
+          <blockquote class="bridge">
+            <span class="bridge-tag">Bridge</span>
+            An idea like this is easy to like. The test is the next time someone says, “Actually, that’s not right.”
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- STEP 05 -->
+      <section id="practice" class="editorial-section">
+        <div class="sec-gutter">
+          <span class="sec-num">05</span>
+          <span class="sec-tag">Practice</span>
+        </div>
+        <div class="sec-content">
+          <h2>5. In Practice</h2>
+          <div class="byline-src">Three small moves</div>
+          
+          <ul class="styled-list">
+            <li><strong>Before an argument.</strong> Pick one view you hold strongly. Ask yourself, “What would change my mind?” Write down one answer. If nothing could, notice that. It may be a value you are keeping, which is fine, but it is no longer something you are testing.</li>
+            <li><strong>In the moment.</strong> When someone corrects you, say “oh, is it?” and ask one real question, such as “Where did you see that?” Then check. If they are wrong, you can still say so. If they are right, say the whole sentence once: “I had it wrong.” Try not to add “but”.</li>
+            <li><strong>Afterwards.</strong> If you passed the wrong thing on, go back to where you said it. Correct it in the same chat or the same meeting. It can be one line.</li>
+          </ul>
+          
+          <p>You do not have to begin with the hardest belief you own. Begin with an opening time, a date or a direction. Notice what actually happens after you say it. Most of us have imagined that moment far more often than we have tried it.</p>
+        </div>
+      </section>
+
+    </article>
+
+  </main>
+
+  <!-- RIGHT COLUMN: Separate Editorial Signature Panel -->
+  <aside class="signature-panel" aria-label="Editorial Signature">
+    
+    <div class="panel-header">
+      <span class="panel-subtitle">Editorial Signature</span>
+      <h3>Issue Nº012 Notes</h3>
+    </div>
+
+    <!-- One Idea to Keep -->
+    <div class="sig-block">
+      <h4>One Idea to Keep</h4>
+      <blockquote class="pull-quote">
+        “Oh, is it? Being corrected is news, not a verdict: let the new information in before you defend the old.”
+      </blockquote>
+    </div>
+
+    <!-- Go Further -->
+    <div class="sig-block">
+      <h4>Go Further</h4>
+      <span class="panel-subtitle" style="margin-bottom: 0.5rem;">Three places to continue the conversation</span>
+      <ul class="panel-links">
+        <li>
+          <a href="#">
+            <h5>“Nobel winner retracts paper from Science”</h5>
+            <p>Retraction Watch — The account of the retraction behind this issue, including Arnold’s own explanation, worth reading for how little she adds to it.</p>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <h5>“The Reputational Consequences of Failed Replications and Wrongness Admission among Scientists”</h5>
+            <p>Fetterman and Sassenberg, PLOS ONE — The 2015 study of 281 scientists in section three. It measured an imagined situation, so read it with that limit in mind.</p>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <h5>“On being wrong”</h5>
+            <p>Kathryn Schulz, TED — A talk on why being wrong is so hard to notice, from the writer whose observation closes our case for holding on.</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- What We Chose Not to Include -->
+    <div class="omission-box">
+      <h4>What We Chose Not to Include</h4>
+      <p>We deliberately left out advice on winning arguments and persuading others. It can be useful, and many readers will want it. But it answers a different question — how to change someone else’s mind — when this issue asks what it takes to change our own.</p>
+      <p>We also left out public apologies for serious harm, because those involve people who were hurt and what is owed to them, which is a larger question than being mistaken. Nor did we try to cover misinformation online, which needs an issue of its own. We did not claim that owning up is always safe, because not every room is kind. And we did not settle which beliefs are worth holding on to; the point is to move when the reasons move.</p>
+      <p class="mission-statement">The Common Places is not trying to make you a person who doubts everything. It is trying to help you notice, the next time someone says “actually”, that you may be hearing something worth a look and not an attack on who you are.</p>
+    </div>
+
+  </aside>
+
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      
+      <!-- Column 1: Colophon & Identity -->
+      <div>
+        <h4>About Us</h4>
+        <div class="footer-brand">The Common Places</div>
+        <p class="colophon">A publication about judgment, curation, and attention — one question per issue, argued properly.</p>
+        <span class="footer-location">Edited in Singapore</span>
+      </div>
+
+      <!-- Column 2: Complete 12-Issue Archive Index -->
+      <div>
+        <h4>Archive Index (001 — 012)</h4>
+        <ul class="issue-index-grid" id="footer-issue-index">
+          <!-- Fallback static links if JS is disabled -->
+          <li><a href="issue-001.html"><span class="idx-num">001</span> The Filter Problem</a></li>
+          <li><a href="issue-002.html"><span class="idx-num">002</span> The Convenience Trap</a></li>
+          <li><a href="issue-003.html"><span class="idx-num">003</span> The Proximity Trap</a></li>
+          <li><a href="issue-004.html"><span class="idx-num">004</span> The Achievement Trap</a></li>
+          <li><a href="issue-005.html"><span class="idx-num">005</span> The Permission Problem</a></li>
+          <li><a href="issue-006.html"><span class="idx-num">006</span> The Apology Economy</a></li>
+          <li><a href="issue-007.html"><span class="idx-num">007</span> The Unprofitable Hour</a></li>
+          <li><a href="issue-008.html"><span class="idx-num">008</span> The Old Light</a></li>
+          <li><a href="issue-009.html"><span class="idx-num">009</span> The Quiet One</a></li>
+          <li><a href="issue-010.html"><span class="idx-num">010</span> The Familiar Stranger</a></li>
+          <li><a href="issue-011.html"><span class="idx-num">011</span> The Second January</a></li>
+          <li><a href="issue-012.html" aria-current="page"><span class="idx-num">012</span> I Had It Wrong</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 The Common Places.</span>
+      <a href="#" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Update titles here once across your files as you finalize issues
+    const issues = [
+      { num: "001", title: "The Filter Problem",      file: "issue-001.html" },
+      { num: "002", title: "The Convenience Trap",    file: "issue-002.html" },
+      { num: "003", title: "The Proximity Trap",      file: "issue-003.html" },
+      { num: "004", title: "The Achievement Trap",    file: "issue-004.html" },
+      { num: "005", title: "The Permission Problem",  file: "issue-005.html" },
+      { num: "006", title: "The Apology Economy",     file: "issue-006.html" },
+      { num: "007", title: "The Unprofitable Hour",   file: "issue-007.html" },
+      { num: "008", title: "The Old Light",           file: "issue-008.html" },
+      { num: "009", title: "The Quiet One",           file: "issue-009.html" },
+      { num: "010", title: "The Familiar Stranger",   file: "issue-010.html" },
+      { num: "011", title: "The Second January",      file: "issue-011.html" },
+      { num: "012", title: "I Had It Wrong",          file: "issue-012.html" }
+    ];
+
+    const list = document.getElementById("footer-issue-index");
+    if (!list) return;
+
+    const currentFile = window.location.pathname.split("/").pop() || "issue-012.html";
+
+    list.innerHTML = issues.map(issue => {
+      const isCurrent = currentFile === issue.file;
+      return `
+        <li>
+          <a href="${issue.file}" ${isCurrent ? 'aria-current="page"' : ''}>
+            <span class="idx-num">${issue.num}</span>
+            <span>${issue.title}</span>
+          </a>
+        </li>
+      `;
+    }).join("");
+  })();
+</script>
+</body>
+</html>
